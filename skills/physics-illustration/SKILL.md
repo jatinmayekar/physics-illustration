@@ -45,7 +45,7 @@ T.save(fig, "out/figure")   # .png (300 dpi), .svg (editable in Illustrator/Inks
 Helpers:
 - layout: `canvas, panel, legend, save`
 - geometry: `polar, along, at, ground, wall, incline, pivot, bar (ghost=True for faded poses), block, mass, tilted_box`
-- lines/arrows: `ray, line, arrow, motion, torque, angle, dimension`
+- lines/arrows: `ray, line, arrow, motion, torque, angle, dimension, path` (dashed trajectory arc), `tangent` (direction of motion on an arc)
 - elements: `spring, damper`
 
 `polar(center, deg_from_down, r)` measures angles from straight down.

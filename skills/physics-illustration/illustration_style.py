@@ -112,6 +112,17 @@ def motion(ax, center, r, deg0, deg1, label=None, color=INK, label_xy=None):
         ax.text(*(label_xy or pts[-1]), label, color=color, ha="center", va="center")
 
 
+def path(ax, center, r, deg0, deg1, color=GROUND, lw=THIN):
+    n = 60
+    pts = [polar(center, deg0 + (deg1 - deg0) * i / n, r) for i in range(n + 1)]
+    ax.plot([p[0] for p in pts], [p[1] for p in pts], color=color, lw=lw, ls=(0, (4, 3)))
+
+
+def tangent(center, deg_from_down):
+    a = math.radians(deg_from_down)
+    return math.cos(a), math.sin(a)
+
+
 def block(ax, x, y, w, h, label=None, fill=FILL, hatch="....", color=INK):
     ax.add_patch(Rectangle((x, y), w, h, fc=fill, ec=color, lw=LINE, hatch=hatch, zorder=2))
     if label:
@@ -193,12 +204,12 @@ def incline(ax, x0, y0, base, deg, hatch_ground=True):
     return (x0, y0), (x0 + base, y0 + h)
 
 
-def tilted_box(ax, center, w, h, deg, label=None, fill="white"):
+def tilted_box(ax, center, w, h, deg, label=None, fill="white", hatch=None):
     a = math.radians(deg)
     u, n = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
     corners = [(center[0] + u[0] * sx * w / 2 + n[0] * sy * h / 2, center[1] + u[1] * sx * w / 2 + n[1] * sy * h / 2)
                for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    ax.add_patch(matplotlib.patches.Polygon(corners, closed=True, fc=fill, ec=INK, lw=LINE, zorder=4))
+    ax.add_patch(matplotlib.patches.Polygon(corners, closed=True, fc=fill, ec=INK, lw=LINE, hatch=hatch, zorder=4))
     if label:
         ax.text(*center, label, ha="center", va="center", zorder=5)
 
