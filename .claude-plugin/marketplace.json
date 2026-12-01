@@ -1,0 +1,14 @@
+{
+  "name": "physics-illustration",
+  "owner": {
+    "name": "Jatin Mayekar"
+  },
+  "plugins": [
+    {
+      "name": "physics-illustration",
+      "source": "./",
+      "description": "Clean physics and engineering illustrations (FBDs, mechanisms, test setups) in hand-made journal-figure style."
+    }
+  ],
+  "description": "Physics and engineering illustration skills for Claude Code."
+}

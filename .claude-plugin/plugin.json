@@ -1,0 +1,7 @@
+{
+  "name": "physics-illustration",
+  "version": "0.1.0",
+  "description": "Clean physics and engineering illustrations (FBDs, mechanisms, test setups) in hand-made journal-figure style.",
+  "author": { "name": "Jatin Mayekar" },
+  "license": "MIT"
+}
