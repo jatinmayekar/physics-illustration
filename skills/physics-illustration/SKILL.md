@@ -23,6 +23,12 @@ spring–mass–damper, joint gravity torque, incline FBD). Look at the closest 
 - Ground: light gray line with short 45° hatch strokes below.
 - State values go in a rounded gray box (`#E0E0E8`) top-right, one `symbol = value` per row, coloured as above.
 - Labels sit right next to what they name; short leader lines over legends. Nothing overlaps.
+- Every symbol on the figure (forces, torques, angles, lengths, inertia, rates) is defined in words, with its
+  value or unit where known, either next to it or in a "symbols" key panel. Every part (joint, link, contact
+  point, reference line, path) carries a name. Before delivering, list every symbol drawn and check each one is
+  defined.
+- In a free-body diagram show every force and torque on the isolated body: weight at the centre of mass,
+  contact forces, joint reaction, actuator torque, friction torque. Give the balance equation in the value box.
 - Several small panels showing a sequence (a→b→c) beat one busy panel.
 - If a clearer standard convention exists for something, use it: clarity wins over these defaults.
 
